@@ -1,3 +1,5 @@
+# General information
+
 Currently, the following parts of the DjVu format are implemented and supported.
 
 **Codecs:**
@@ -12,11 +14,26 @@ Currently, the following parts of the DjVu format are implemented and supported.
 
 **Chunks that aren't supported at all:**:
 
-* ANTa and ANTz - annotations. 
-* TXTa and TXTz - text information. 
+* ANTa and ANTz - annotations.
 * NAVM - bookmark information.
 * FORM:THUM and TH44 - thumbnails.
 * BGjp and FGjp - jpeg encoded images
 * Smmr - G4 encoded mask. 
 
-All other chunks are supported, more or less, considering the limitations that arise due to the incomplete implementation of the codecs.  
+All other chunks are supported, more or less, considering the limitations that arise due to the incomplete implementation of the codecs. In case of TXTz and TXTa only text information is decoded and parsed.  
+
+# How to run it
+
+In order to run the app locally and to build the library you have to install Node.js. If you have the Node.js installed, you just should to execute the following command in the command line (it's implied that the current directory is the directory of the library) : 
+
+`npm install`
+
+in order to install required dependencies and then 
+
+`npm run start`
+
+in order to start a simple static server. When it's done, you may head to the http://localhost:9000/ to see the app. The app works with unbuilt files of the library, but the test page ( http://localhost:9000/tests.html) works with the final bundle. In order to build the library into a single file, you should execute:
+
+`npm run build`
+
+and then you may see a `djvu.js` file in the `dist` folder.
