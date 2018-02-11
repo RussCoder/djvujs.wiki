@@ -1,3 +1,5 @@
+_Если Вам очень требуется документация на русском языке, создайте "issue" в этом проекте, и я, скорее всего, переведу на русский основные части данной документации. Я не сделал этого до сих пор, потому что я очень сомневаюсь, что кому-то это в принципе нужно._
+
 # General information
 
 Currently, the following parts of the DjVu format are implemented and supported.
@@ -67,3 +69,11 @@ In case of the viewer, there are the following commands:
 `npm run build` - create a production build, the files that required are .js and .css files inside `viewer/build/static/js` and `viewer/build/static/css` folders, their names are random. 
 
 All other commands you can see in the corresponding `package.json` file, they are trivial and rarely used separately.
+
+## If something went wrong
+
+If there are some errors, and you can't build/start the viewer or the library, the following clauses may be useful. 
+
+* Note what version of Node.js/npm you have installed and take into account what version I use. 
+* If the `npm install` fails, remove the corresponding `node_modules` folder and try to run it again. I myself have this issue sometimes, but this simple action fix it, and usually then `npm install` works correctly. (Or try to run `npm install` several times)
+* If you still have problems, feel free to **create an issue** in this project. The library isn't well known and only being developed, so I don't pay much attention to the documentation and focus mostly on the developing, but if it's required I will improve the documentation and answer all your questions as soon as possible.  
