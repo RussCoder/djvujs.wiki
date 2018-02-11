@@ -10,7 +10,7 @@ Currently, the following parts of the DjVu format are implemented and supported.
 
 * **BZZ codec** (coding of arbitrary byte strings). It is implemented in terms of encoding as well as in terms of decoding, but there may be some issues concerned with encoding of large volume of data (it must be split into parts, but as far as I remember now it's encoded at once).
 
-* **JB2 codec** (coding of black-white images and symbols). It is implemented only in terms of decoding, and even not fully. There are 2-3 record types that haven't been supported yet, since I don't have suitable djvu documents, which contains such records. 
+* **JB2 codec** (coding of black-white images and symbols). It is implemented only in terms of decoding, and even not fully. There are 2-3 record types that are kinda supported, but I didn't test the code whether it works at all, since I don't have suitable djvu documents, which contains such records. 
 
 **Chunks that aren't supported at all:**:
 
@@ -24,16 +24,46 @@ All other chunks are supported, more or less, considering the limitations that a
 
 # How to run it
 
-In order to run the app locally and to build the library you have to install Node.js. If you have the Node.js installed, you just should to execute the following command in the command line (it's implied that the current directory is the directory of the library) : 
+There are 2 parts of the project - the library and the viewer. Correspondingly, you can see the 2 directories - `library` and `viewer`. Up to a certain point, both directories can be considered as separate projects, but of course the viewer depends on the library, but the only thing that connected the directories is the fact, that the eventual build file (`library/dist/djvu.js`) is also copied to the directory of the viewer, just in order to make it possible to run viewer when it's debugged and developed. 
+
+In order to run the viewer locally and to build the library you have to install Node.js. Now I use **Node.js v8.7.0 and npm 5.4.2**, if you have an older version of node/npm I can't guarantee, that the following scripts will work correctly.
+
+When you have the Node.js installed you should do the following.
+
+Open the console, head to the `library` folder, and execute
 
 `npm install`
 
 in order to install required dependencies and then 
 
-`npm run start`
-
-in order to start a simple static server. When it's done, you may head to the http://localhost:9000/ to see the app. The app works with unbuilt files of the library, but the test page ( http://localhost:9000/tests.html) works with the final bundle. In order to build the library into a single file, you should execute:
-
 `npm run build`
 
-and then you may see a `djvu.js` file in the `dist` folder.
+in order to build the library into one file. The final result will be  in the `library/dist/` folder, the name if the file is `djvu.js`. Also the file will be copied to `viewer/public/tmp`. It's required for the viewer only.
+
+Then, head to the `viewer` folder, and run 
+
+`npm install`
+
+And then
+
+`npm run start`
+
+In order to start the viewer. If everything is ok, then you should see the new tab is opened in your browser with the viewer inside. The viewer is build on the React.js, and the project is created via `create-react-app` module, so when you change any file of the viewer, it will be recompiled and the tab will be reloaded automatically. 
+
+## Other commands which may be useful
+
+In the `library` folder, you can run 
+
+`npm run watch` - watches the files of the library and recompiled the library on every change. If you started the viewer and want to make some changes in the source files of the library, this command is that you need (should be run in a separate console instance).
+
+`npm run start` - just starts a simple static server. When it's done, you may head to the http://localhost:9000/ to see the app. However the app is not maintained now, since I decided to focus on the viewer. The app works with unbuilt files of the library, but the test page ( http://localhost:9000/tests.html) works with the final bundle. Other .html files are to debug the library, usually I use `sync.html` for that. 
+
+`npm run build` - builds the library, the result file is `library/dist/djvu.js`.
+
+In case of the viewer, there are the following commands: 
+
+`npm run start` - start a debug server and rebuild the viewer on each change and reload the page after that. 
+
+`npm run build` - create a production build, the files that required are .js and .css files inside `viewer/build/static/js` and `viewer/build/static/css` folders, their names are random. 
+
+All other commands you can see in the corresponding `package.json` file, they are trivial and rarely used separately.
