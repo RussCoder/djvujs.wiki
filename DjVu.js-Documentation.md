@@ -24,13 +24,29 @@ Currently, the following parts of the DjVu format are implemented and supported.
 
 All other chunks are supported, more or less, considering the limitations that arise due to the incomplete implementation of the codecs. In case of TXTz and TXTa only text information is decoded and parsed.  
 
-# How to run it
+# How to run/build/debug it
 
 There are 2 parts of the project - the library and the viewer. Correspondingly, you can see the 2 directories - `library` and `viewer`. Up to a certain point, both directories can be considered as separate projects, but of course the viewer depends on the library, but the only thing that connected the directories is the fact, that the eventual build file (`library/dist/djvu.js`) is also copied to the directory of the viewer, just in order to make it possible to run viewer when it's debugged and developed. 
 
 In order to run the viewer locally and to build the library you have to install Node.js. Now I use **Node.js v8.7.0 and npm 5.4.2**, if you have an older version of node/npm I can't guarantee, that the following scripts will work correctly.
 
-When you have the Node.js installed you should do the following.
+## How to build it all
+
+The most simple way to get the final build files, is to execute 
+
+`npm run all`
+
+right in the root folder of the project. The command will do the following steps (which may be run manually as well):
+
+1. `npm run clean` - an alias for `git clean -fdX` - just removes all untracked files, but keep new manually created files.
+2. `npm run install` - executes `npm install` in the library and in the viewer folders, installing all required dependencies. 
+3. `npm run build` - executes `npm run build` in the library and in the viewer folders, creating the final builds of the library and of the viewer, and then runs `npm run copy` - the command which just copies all 3 build files into the `/build` directory in the root folder of the project.
+
+If after execution of `npm run all` in the root folder of the project you see the `/build` folder containing `djvu.js`, `djvu_viewer.js` and `djvu_viewer.css`, it means that all was run successful and you have the final builds of the library and the viewer. 
+
+All further information is more detailed. Read it, if you want to start the debug server locally and contribute to the project, or if the `npm run all` works incorrectly. 
+
+## How to start the debug server and run DjVu.js Viewer
 
 Open the console, head to the `library` folder, and execute
 
@@ -56,17 +72,17 @@ In order to start the viewer. If everything is ok, then you should see the new t
 
 In the `library` folder, you can run 
 
-`npm run watch` - watches the files of the library and recompiled the library on every change. If you started the viewer and want to make some changes in the source files of the library, this command is that you need (should be run in a separate console instance).
+* `npm run watch` - watches the files of the library and recompiled the library on every change. If you started the viewer and want to make some changes in the source files of the library, this command is that you need (should be run in a separate console instance).
 
-`npm run start` - just starts a simple static server. When it's done, you may head to the http://localhost:9000/ to see the app. However the app is not maintained now, since I decided to focus on the viewer. The app works with unbuilt files of the library, but the test page ( http://localhost:9000/tests.html) works with the final bundle. Other .html files are to debug the library, usually I use `sync.html` for that. 
+* `npm run start` - just starts a simple static server. When it's done, you may head to the http://localhost:9000/ to see the app. However the app is not maintained now, since I decided to focus on the viewer. The app works with unbuilt files of the library, but the test page ( http://localhost:9000/tests.html) works with the final bundle. Other .html files are to debug the library, usually I use `sync.html` for that. 
 
-`npm run build` - builds the library, the result file is `library/dist/djvu.js`.
+* `npm run build` - builds the library, the result file is `library/dist/djvu.js`.
 
 In case of the viewer, there are the following commands: 
 
-`npm run start` - start a debug server and rebuild the viewer on each change and reload the page after that. 
+* `npm run start` - start a debug server and rebuild the viewer on each change and reload the page after that. 
 
-`npm run build` - create a production build, the files that required are .js and .css files inside `viewer/build/static/js` and `viewer/build/static/css` folders, their names are random. 
+* `npm run build` - create a production build, the files that required are .js and .css files inside `viewer/build/static/js` and `viewer/build/static/css` folders, their names are random. 
 
 All other commands you can see in the corresponding `package.json` file, they are trivial and rarely used separately.
 
