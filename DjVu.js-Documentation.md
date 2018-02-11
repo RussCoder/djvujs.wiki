@@ -74,7 +74,7 @@ In the `library` folder, you can run
 
 * `npm run watch` - watches the files of the library and recompiled the library on every change. If you started the viewer and want to make some changes in the source files of the library, this command is that you need (should be run in a separate console instance).
 
-* `npm run start` - just starts a simple static server. When it's done, you may head to the http://localhost:9000/ to see the app. However the app is not maintained now, since I decided to focus on the viewer. The app works with unbuilt files of the library, but the test page ( http://localhost:9000/tests.html) works with the final bundle. Other .html files are to debug the library, usually I use `sync.html` for that. 
+* `npm run start` - just starts a simple static server. When it's done, you may head to the http://localhost:9000/ to see the old app. However the app is poorly maintained now, since I decided to focus on the viewer. I use the app mostly to see the meta data of djvu files, but it also can convert pictures into djvu and split a djvu file (extracting a range of pages). The app is in Russian, but if you are really interested in it, I can translate it into English, however there is not too much text, so you can guess by yourself, what buttons to click :) The app works with the bundle as well as the tests page (http://localhost:9000/tests.html). But `npm run start` also starts `npm run watch`, so the bundle should be created automatically, even if you didn't start the build process manually. Other `.html` files are to debug the library, usually I use `sync.html` for that. 
 
 * `npm run build` - builds the library, the result file is `library/dist/djvu.js`.
 
