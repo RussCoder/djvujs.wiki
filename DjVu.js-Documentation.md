@@ -34,7 +34,7 @@ In order to run the viewer locally and to build the library you have to install 
 
 The most simple way to get the final build files, is to execute 
 
-`npm run all`
+`npm run make`
 
 right in the root folder of the project. The command will do the following steps (which may be run manually as well):
 
