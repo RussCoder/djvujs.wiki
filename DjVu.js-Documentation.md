@@ -42,9 +42,9 @@ right in the root folder of the project. The command will do the following steps
 2. `npm run install` - executes `npm install` in the library and in the viewer folders, installing all required dependencies. 
 3. `npm run build` - executes `npm run build` in the library and in the viewer folders, creating the final builds of the library and of the viewer, and then runs `npm run copy` - the command which just copies all 3 build files into the `/build` directory in the root folder of the project.
 
-If after execution of `npm run all` in the root folder of the project you see the `/build` folder containing `djvu.js`, `djvu_viewer.js` and `djvu_viewer.css`, it means that all was run successful and you have the final builds of the library and the viewer. 
+If after execution of `npm run make` in the root folder of the project you see the `/build` folder containing `djvu.js`, `djvu_viewer.js` and `djvu_viewer.css`, it means that all was run successful and you have the final builds of the library and the viewer. 
 
-All further information is more detailed. Read it, if you want to start the debug server locally and contribute to the project, or if the `npm run all` works incorrectly. 
+All further information is more detailed. Read it, if you want to start the debug server locally and contribute to the project, or if the `npm run make` works incorrectly. 
 
 ## How to start the debug server and run DjVu.js Viewer
 
