@@ -17,7 +17,6 @@ Currently, the following parts of the DjVu format are implemented and supported.
 **Chunks that aren't supported at all:**:
 
 * ANTa and ANTz - annotations.
-* NAVM - bookmark information.
 * FORM:THUM and TH44 - thumbnails.
 * BGjp and FGjp - jpeg encoded images
 * Smmr - G4 encoded mask. 
